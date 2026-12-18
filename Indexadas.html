@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negocio Fácil</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#202b38}
+header{background:#173c35;color:white;padding:24px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;color:#d4e6dc}
+main{padding:18px;max-width:650px;margin:auto}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;padding:17px;border-radius:14px;box-shadow:0 2px 8px #0000000b}
+.card small{color:#718096}
+.card strong{display:block;font-size:23px;margin-top:9px}
+h2{font-size:19px;margin:24px 0 12px}
+input{width:100%;padding:13px;border:1px solid #d8dee5;border-radius:9px;margin:6px 0 12px;font-size:16px}
+button{border:0;border-radius:9px;padding:13px;background:#187653;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+form button{width:100%}
+.item{background:white;padding:14px;border-radius:10px;margin:9px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item small{display:block;color:#718096;margin-top:5px}
+.danger{background:#b83d3d;padding:8px 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button{background:#dce9e3;color:#173c35}
+.tabs button.active{background:#173c35;color:white}
+section{display:none}
+section.active{display:block}
+.empty{color:#718096;background:white;padding:18px;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌿 Negocio Fácil</h1>
+<p>Controla tu negocio desde tu celular</p>
+</header>
+<main>
+<div class="cards">
+<div class="card"><small>Productos</small><strong id="total">0</strong></div>
+<div class="card"><small>Unidades en stock</small><strong id="stock">0</strong></div>
+<div class="card"><small>Ventas registradas</small><strong id="ventas">S/ 0.00</strong></div>
+<div class="card"><small>Ganancia estimada</small><strong id="ganancia">S/ 0.00</strong></div>
+</div>
+
+<div class="tabs">
+<button class="active" onclick="tab('productos',this)">Productos</button>
+<button onclick="tab('ventasPanel',this)">Registrar venta</button>
+</div>
+
+<section id="productos" class="active">
+<h2>Agregar producto</h2>
+<form id="formProducto">
+<input id="nombre" placeholder="Nombre del producto" required>
+<input id="costo" type="number" min="0" step="0.01" placeholder="Costo de compra (S/)" required>
+<input id="precio" type="number" min="0.01" step="0.01" placeholder="Precio de venta (S/)" required>
+<input id="cantidad" type="number" min="0" step="1" placeholder="Cantidad inicial" required>
+<button>Guardar producto</button>
+</form>
+<h2>Mi inventario</h2>
+<div id="lista"></div>
+</section>
+
+<section id="ventasPanel">
+<h2>Registrar una venta</h2>
+<form id="formVenta">
+<label>Producto</label>
+<select id="productoVenta" required style="width:100%;padding:13px;border-radius:9px;margin:8px 0 14px"></select>
+<input id="cantidadVenta" type="number" min="1" step="1" placeholder="Cantidad vendida" required>
+<button>Registrar venta</button>
+</form>
+<h2>Últimas ventas</h2>
+<div id="listaVentas"></div>
+</section>
+</main>
+
+<script>
+let productos=JSON.parse(localStorage.getItem('nf_productos')||'[]');
+let ventas=JSON.parse(localStorage.getItem('nf_ventas')||'[]');
+
+function guardar(){
+localStorage.setItem('nf_productos',JSON.stringify(productos));
+localStorage.setItem('nf_ventas',JSON.stringify(ventas));
+mostrar();
+}
+function dinero(n){return 'S/ '+n.toFixed(2)}
+function tab(id,btn){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function mostrar(){
+document.getElementById('total').textContent=productos.length;
+document.getElementById('stock').textContent=productos.reduce((a,p)=>a+p.cantidad,0);
+document.getElementById('ventas').textContent=dinero(ventas.reduce((a,v)=>a+v.total,0));
+document.getElementById('ganancia').textContent=dinero(ventas.reduce((a,v)=>a+v.ganancia,0));
+document.getElementById('lista').innerHTML=productos.length?productos.map(p=>`
+<div class="item"><div><b>${escapar(p.nombre)}</b><small>Precio: ${dinero(p.precio)} · Stock: ${p.cantidad}</small></div>
+<button class="danger" onclick="eliminar(${p.id})">Eliminar</button></div>`).join(''):'<div class="empty">Todavía no tienes productos.</div>';
+document.getElementById('productoVenta').innerHTML='<option value="">Elige un producto</option>'+productos.map(p=>`<option value="${p.id}">${escapar(p.nombre)} (${p.cantidad} disponibles)</option>`).join('');
+document.getElementById('listaVentas').innerHTML=ventas.length?ventas.slice().reverse().slice(0,10).map(v=>`<div class="item"><div><b>${escapar(v.nombre)}</b><small>${v.cantidad} unidades · ${dinero(v.total)}</small></div></div>`).join(''):'<div class="empty">Todavía no hay ventas.</div>';
+}
+function escapar(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('formProducto').addEventListener('submit',e=>{
+e.preventDefault();
+let nombre=document.getElementById('nombre').value.trim();
+let costo=Number(document.getElementById('costo').value);
+let precio=Number(document.getElementById('precio').value);
+let cantidad=Number(document.getElementById('cantidad').value);
+if(!nombre||costo<0||precio<=0||cantidad<0)return;
+productos.push({id:Date.now(),nombre,costo,precio,cantidad});
+e.target.reset();guardar();
+});
+function eliminar(id){
+if(confirm('¿Eliminar este producto?')){productos=productos.filter(p=>p.id!==id);guardar()}
+}
+document.getElementById('formVenta').addEventListener('submit',e=>{
+e.preventDefault();
+let id=Number(document.getElementById('productoVenta').value);
+let cantidad=Number(document.getElementById('cantidadVenta').value);
+let p=productos.find(x=>x.id===id);
+if(!p||cantidad<1||cantidad>p.cantidad){alert('Revisa el producto y la cantidad disponible.');return}
+ventas.push({nombre:p.nombre,cantidad,total:p.precio*cantidad,ganancia:(p.precio-p.costo)*cantidad});
+p.cantidad-=cantidad;
+e.target.reset();guardar();
+alert('¡Venta registrada!');
+});
+mostrar();
+</script>
+</body>
+</html>
+
+<title>Negocio Fácil</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#202b38}
+header{background:#173c35;color:white;padding:24px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;color:#d4e6dc}
+main{padding:18px;max-width:650px;margin:auto}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;padding:17px;border-radius:14px;box-shadow:0 2px 8px #0000000b}
+.card small{color:#718096}
+.card strong{display:block;font-size:23px;margin-top:9px}
+h2{font-size:19px;margin:24px 0 12px}
+input{width:100%;padding:13px;border:1px solid #d8dee5;border-radius:9px;margin:6px 0 12px;font-size:16px}
+button{border:0;border-radius:9px;padding:13px;background:#187653;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+form button{width:100%}
+.item{background:white;padding:14px;border-radius:10px;margin:9px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item small{display:block;color:#718096;margin-top:5px}
+.danger{background:#b83d3d;padding:8px 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button{background:#dce9e3;color:#173c35}
+.tabs button.active{background:#173c35;color:white}
+section{display:none}
+section.active{display:block}
+.empty{color:#718096;background:white;padding:18px;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌿 Negocio Fácil</h1>
+<p>Controla tu negocio desde tu celular</p>
+</header>
+<main>
+<div class="cards">
+<div class="card"><small>Productos</small><strong id="total">0</strong></div>
+<div class="card"><small>Unidades en stock</small><strong id="stock">0</strong></div>
+<div class="card"><small>Ventas registradas</small><strong id="ventas">S/ 0.00</strong></div>
+<div class="card"><small>Ganancia estimada</small><strong id="ganancia">S/ 0.00</strong></div>
+</div>
+
+<div class="tabs">
+<button class="active" onclick="tab('productos',this)">Productos</button>
+<button onclick="tab('ventasPanel',this)">Registrar venta</button>
+</div>
+
+<section id="productos" class="active">
+<h2>Agregar producto</h2>
+<form id="formProducto">
+<input id="nombre" placeholder="Nombre del producto" required>
+<input id="costo" type="number" min="0" step="0.01" placeholder="Costo de compra (S/)" required>
+<input id="precio" type="number" min="0.01" step="0.01" placeholder="Precio de venta (S/)" required>
+<input id="cantidad" type="number" min="0" step="1" placeholder="Cantidad inicial" required>
+<button>Guardar producto</button>
+</form>
+<h2>Mi inventario</h2>
+<div id="lista"></div>
+</section>
+
+<section id="ventasPanel">
+<h2>Registrar una venta</h2>
+<form id="formVenta">
+<label>Producto</label>
+<select id="productoVenta" required style="width:100%;padding:13px;border-radius:9px;margin:8px 0 14px"></select>
+<input id="cantidadVenta" type="number" min="1" step="1" placeholder="Cantidad vendida" required>
+<button>Registrar venta</button>
+</form>
+<h2>Últimas ventas</h2>
+<div id="listaVentas"></div>
+</section>
+</main>
+
+<script>
+let productos=JSON.parse(localStorage.getItem('nf_productos')||'[]');
+let ventas=JSON.parse(localStorage.getItem('nf_ventas')||'[]');
+
+function guardar(){
+localStorage.setItem('nf_productos',JSON.stringify(productos));
+localStorage.setItem('nf_ventas',JSON.stringify(ventas));
+mostrar();
+}
+function dinero(n){return 'S/ '+n.toFixed(2)}
+function tab(id,btn){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function mostrar(){
+document.getElementById('total').textContent=productos.length;
+document.getElementById('stock').textContent=productos.reduce((a,p)=>a+p.cantidad,0);
+document.getElementById('ventas').textContent=dinero(ventas.reduce((a,v)=>a+v.total,0));
+document.getElementById('ganancia').textContent=dinero(ventas.reduce((a,v)=>a+v.ganancia,0));
+document.getElementById('lista').innerHTML=productos.length?productos.map(p=>`
+<div class="item"><div><b>${escapar(p.nombre)}</b><small>Precio: ${dinero(p.precio)} · Stock: ${p.cantidad}</small></div>
+<button class="danger" onclick="eliminar(${p.id})">Eliminar</button></div>`).join(''):'<div class="empty">Todavía no tienes productos.</div>';
+document.getElementById('productoVenta').innerHTML='<option value="">Elige un producto</option>'+productos.map(p=>`<option value="${p.id}">${escapar(p.nombre)} (${p.cantidad} disponibles)</option>`).join('');
+document.getElementById('listaVentas').innerHTML=ventas.length?ventas.slice().reverse().slice(0,10).map(v=>`<div class="item"><div><b>${escapar(v.nombre)}</b><small>${v.cantidad} unidades · ${dinero(v.total)}</small></div></div>`).join(''):'<div class="empty">Todavía no hay ventas.</div>';
+}
+function escapar(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('formProducto').addEventListener('submit',e=>{
+e.preventDefault();
+let nombre=document.getElementById('nombre').value.trim();
+let costo=Number(document.getElementById('costo').value);
+let precio=Number(document.getElementById('precio').value);
+let cantidad=Number(document.getElementById('cantidad').value);
+if(!nombre||costo<0||precio<=0||cantidad<0)return;
+productos.push({id:Date.now(),nombre,costo,precio,cantidad});
+e.target.reset();guardar();
+});
+function eliminar(id){
+if(confirm('¿Eliminar este producto?')){productos=productos.filter(p=>p.id!==id);guardar()}
+}
+document.getElementById('formVenta').addEventListener('submit',e=>{
+e.preventDefault();
+let id=Number(document.getElementById('productoVenta').value);
+let cantidad=Number(document.getElementById('cantidadVenta').value);
+let p=productos.find(x=>x.id===id);
+if(!p||cantidad<1||cantidad>p.cantidad){alert('Revisa el producto y la cantidad disponible.');return}
+ventas.push({nombre:p.nombre,cantidad,total:p.precio*cantidad,ganancia:(p.precio-p.costo)*cantidad});
+p.cantidad-=cantidad;
+e.target.reset();guardar();
+alert('¡Venta registrada!');
+});
+mostrar();
+</script>
+</body>
+</html>
