@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142b25">
+<title>Negocio Fácil</title>
+<style>
+:root{--bg:#f4f6f3;--panel:#fff;--ink:#172923;--muted:#738078;--green:#176b4b;--green2:#e7f3ec;--line:#e5ebe6;--amber:#fff4dc;--red:#fff0ed;--shadow:0 10px 30px #173b2710}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#142b25;color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:#d5f1df;color:#14583d;display:grid;place-items:center;font-size:21px}.brand small{display:block;color:#a8bdb1;font-weight:500;font-size:11px;letter-spacing:.08em}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#c6d5cc;text-align:left;padding:12px 13px;border-radius:11px;font:inherit;cursor:pointer}.nav button.active,.nav button:hover{background:#25483a;color:white}.side-note{margin-top:auto;color:#a8bdb1;font-size:12px;line-height:1.6}.main{padding:30px clamp(18px,4vw,52px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.h1{font-size:30px;letter-spacing:-.04em;margin:4px 0}.sub{color:var(--muted);margin:0}.pill{background:var(--green2);color:var(--green);padding:8px 12px;border-radius:99px;font-size:12px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow)}.metric-label{color:var(--muted);font-size:13px}.metric{font-size:27px;font-weight:800;letter-spacing:-.04em;margin:7px 0}.metric-foot{font-size:12px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 13px;gap:12px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.02em}.btn{border:0;border-radius:10px;background:var(--green);color:#fff;padding:10px 14px;font:700 13px inherit;cursor:pointer}.btn.secondary{background:#edf3ef;color:var(--green)}.btn.danger{background:var(--red);color:#a33c2c}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:500px}.table th,.table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:650}.tag{display:inline-block;padding:5px 8px;border-radius:99px;background:var(--green2);color:var(--green);font-size:11px;font-weight:700}.tag.low{background:var(--amber);color:#986600}.empty{padding:30px;text-align:center;color:var(--muted)}.panel-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:15px}.quick{display:grid;gap:10px}.quick button{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px;background:#f8faf8;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink);font:inherit}.quick b{color:var(--green)}.view{display:none}.view.active{display:block}.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted);font-weight:700}input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:17px}.notice{background:#eef5ef;border:1px solid #d9e9dd;padding:13px 15px;border-radius:12px;color:#315d45;font-size:13px;margin-bottom:18px}.modal{position:fixed;inset:0;background:#0b201b88;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.dialog{background:white;border-radius:18px;padding:23px;width:min(480px,100%);box-shadow:0 25px 80px #0003}.dialog h3{margin:0 0 17px}.close{float:right;border:0;background:#f0f3f1;border-radius:50%;width:30px;height:30px;cursor:pointer}.footer{margin-top:30px;color:#97a39b;font-size:11px;text-align:center}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{padding:13px 15px;gap:12px}.brand{font-size:16px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.side-note{display:none}.main{padding:22px 16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel-grid{grid-template-columns:1fr}}@media(max-width:480px){.h1{font-size:25px}.top{align-items:flex-start;flex-direction:column}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:15px}.metric{font-size:23px}}
+</style></head>
+<body><div class="app"><aside class="side"><div class="brand"><div class="logo">N</div><div>Negocio Fácil<small>ORDENA. VENDE. CRECE.</small></div></div><nav class="nav"><button class="active" data-view="home">⌂ &nbsp; Resumen</button><button data-view="products">▦ &nbsp; Productos</button><button data-view="sales">↗ &nbsp; Ventas</button></nav><div class="side-note">Una forma más sencilla de llevar tu negocio.<br>Versión inicial de prueba · 0.1</div></aside>
+<main class="main"><div class="top"><div><div class="eyebrow">Panel de control</div><h1 class="h1" id="pageTitle">Buenos días 👋</h1><p class="sub" id="pageSub">Aquí tienes el pulso de tu negocio.</p></div><span class="pill">● Cuenta y datos en la nube</span></div>
+<div class="card" id="authCard" style="margin-bottom:18px">
+  <div class="section-head" style="margin-top:0"><h2>Tu cuenta y sincronización</h2><span class="tag" id="authStatus">Sin iniciar sesión</span></div>
+  <p class="sub" id="authMessage" style="margin-bottom:12px">Crea una cuenta o inicia sesión para guardar tus productos y ventas en la nube.</p>
+  <div id="authForms" class="form">
+    <div class="field"><label>Correo electrónico</label><input id="authEmail" type="email" autocomplete="email" placeholder="tu@correo.com"></div>
+    <div class="field"><label>Contraseña (mínimo 6 caracteres)</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña"></div>
+    <div class="field full" style="display:flex;flex-direction:row;gap:8px;flex-wrap:wrap">
+      <button class="btn" type="button" id="loginBtn">Iniciar sesión</button>
+      <button class="btn secondary" type="button" id="registerBtn">Crear cuenta</button>
+    </div>
+  </div>
+  <div id="signedInBox" style="display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <span id="signedInEmail" class="sub"></span><button class="btn secondary" type="button" id="logoutBtn">Cerrar sesión</button>
+  </div>
+</div>
+<section class="view active" id="home"><div class="notice">Puedes probar la app en este dispositivo. Inicia sesión o crea una cuenta para sincronizar tus datos entre teléfonos.</div><div class="grid"><div class="card"><div class="metric-label">Ventas registradas</div><div class="metric" id="mSales">S/ 0.00</div><div class="metric-foot">Total acumulado</div></div><div class="card"><div class="metric-label">Ganancia estimada</div><div class="metric" id="mProfit">S/ 0.00</div><div class="metric-foot">Según costos registrados</div></div><div class="card"><div class="metric-label">Productos activos</div><div class="metric" id="mProducts">0</div><div class="metric-foot">En tu inventario</div></div><div class="card"><div class="metric-label">Stock bajo</div><div class="metric" id="mLow">0</div><div class="metric-foot">5 unidades o menos</div></div></div><div class="panel-grid"><div><div class="section-head"><h2>Últimas ventas</h2><button class="btn secondary" onclick="showView('sales')">Ver todas</button></div><div class="card table-wrap"><table class="table"><thead><tr><th>Producto</th><th>Fecha</th><th>Total</th><th>Ganancia</th></tr></thead><tbody id="recentSales"></tbody></table><div class="empty" id="noSales">Aún no hay ventas. Registra la primera para ver el resumen.</div></div></div><div><div class="section-head"><h2>Accesos rápidos</h2></div><div class="card quick"><button onclick="openProduct()"><span>＋ Añadir producto</span><b>→</b></button><button onclick="openSale()"><span>＋ Registrar una venta</span><b>→</b></button><button onclick="showView('products')"><span>▦ Revisar inventario</span><b>→</b></button></div></div></div></section>
+<section class="view" id="products"><div class="section-head"><h2>Inventario</h2><button class="btn" onclick="openProduct()">＋ Nuevo producto</button></div><div class="card table-wrap"><table class="table"><thead><tr><th>Producto</th><th>Precio venta</th><th>Costo</th><th>Stock</th><th>Estado</th><th></th></tr></thead><tbody id="productRows"></tbody></table><div class="empty" id="noProducts">Todavía no agregaste productos.</div></div></section>
+<section class="view" id="sales"><div class="section-head"><h2>Registro de ventas</h2><button class="btn" onclick="openSale()">＋ Nueva venta</button></div><div class="card table-wrap"><table class="table"><thead><tr><th>Fecha</th><th>Producto</th><th>Cantidad</th><th>Total</th><th>Ganancia</th></tr></thead><tbody id="salesRows"></tbody></table><div class="empty" id="noSalesAll">Todavía no hay ventas registradas.</div></div></section>
+<div class="footer">Negocio Fácil · Prototipo inicial · Los importes se muestran en soles peruanos (S/).</div></main></div>
+<div class="modal" id="productModal"><div class="dialog"><button class="close" onclick="closeModal('productModal')">×</button><h3>Agregar producto</h3><form id="productForm"><div class="form"><div class="field full"><label>Nombre del producto</label><input required name="name" placeholder="Ej. Gaseosa personal"></div><div class="field"><label>Precio de venta (S/)</label><input required name="price" type="number" min="0.01" step="0.01"></div><div class="field"><label>Costo (S/)</label><input required name="cost" type="number" min="0" step="0.01"></div><div class="field full"><label>Unidades disponibles</label><input required name="stock" type="number" min="0" step="1" value="1"></div></div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal('productModal')">Cancelar</button><button class="btn">Guardar producto</button></div></form></div></div>
+<div class="modal" id="saleModal"><div class="dialog"><button class="close" onclick="closeModal('saleModal')">×</button><h3>Registrar venta</h3><form id="saleForm"><div class="form"><div class="field full"><label>Producto</label><select required name="product" id="saleProduct"></select></div><div class="field full"><label>Cantidad</label><input required name="qty" type="number" min="1" step="1" value="1"></div></div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal('saleModal')">Cancelar</button><button class="btn">Registrar venta</button></div></form></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDsQN-XOW8TGNGweSLuZNAxJtK628dYnPk",
+  authDomain: "negocio-facil-12967.firebaseapp.com",
+  projectId: "negocio-facil-12967",
+  storageBucket: "negocio-facil-12967.firebasestorage.app",
+  messagingSenderId: "563436314107",
+  appId: "1:563436314107:web:0b2a5d8fb9de88fc067f5e"
+};
+
+const KEY='negocio_facil_v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"sales":[]}');
+let currentUser=null, db=null, cloudReady=false, syncBusy=false;
+const money=n=>'S/ '+Number(n||0).toFixed(2);
+const date=()=>new Date().toLocaleDateString('es-PE');
+function setAuthMessage(msg,isError=false){const el=document.getElementById('authMessage');el.textContent=msg;el.style.color=isError?'#a33c2c':'var(--muted)'}
+function setSignedIn(user){currentUser=user;document.getElementById('authForms').style.display=user?'none':'grid';document.getElementById('signedInBox').style.display=user?'flex':'none';document.getElementById('authStatus').textContent=user?'Cuenta conectada':'Sin iniciar sesión';document.getElementById('signedInEmail').textContent=user?user.email:'';if(user){setAuthMessage('Tus datos se guardan en tu cuenta y estarán disponibles al iniciar sesión desde otro teléfono.')}else{setAuthMessage('Inicia sesión para sincronizar tus productos y ventas. En este dispositivo puedes seguir usando el modo local.')}}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));const names={home:['Buenos días 👋','Aquí tienes el pulso de tu negocio.'],products:['Tus productos','Administra precios y existencias.'],sales:['Tus ventas','Consulta los movimientos registrados.']};pageTitle.textContent=names[v][0];pageSub.textContent=names[v][1]}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function modal(id,on){document.getElementById(id).classList.toggle('show',on)}
+function closeModal(id){modal(id,false)}
+function openProduct(){document.getElementById('productForm').reset();modal('productModal',true)}
+function openSale(){if(!state.products.length){alert('Primero agrega al menos un producto.');showView('products');return}const s=document.getElementById('saleProduct');s.innerHTML=state.products.filter(p=>p.stock>0).map(p=>`<option value="${p.id}">${esc(p.name)} · ${p.stock} disponibles · ${money(p.price)}</option>`).join('');if(!s.options.length){alert('No hay productos con stock disponible.');return}document.getElementById('saleForm').reset();modal('saleModal',true)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function save(){localStorage.setItem(KEY,JSON.stringify(state));render();if(currentUser&&cloudReady)await syncCloud()}
+document.getElementById('productForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);state.products.push({id:Date.now(),name:f.get('name').trim(),price:+f.get('price'),cost:+f.get('cost'),stock:+f.get('stock')});await save();closeModal('productModal')};
+document.getElementById('saleForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),p=state.products.find(x=>x.id===+f.get('product')),qty=+f.get('qty');if(!p||qty<1||qty>p.stock){alert('Revisa el producto y la cantidad disponible.');return}p.stock-=qty;state.sales.unshift({id:Date.now(),product:p.name,qty,total:p.price*qty,profit:(p.price-p.cost)*qty,date:date()});await save();closeModal('saleModal')};
+async function delProduct(id){if(!confirm('¿Eliminar este producto?'))return;state.products=state.products.filter(p=>p.id!==id);await save()}
+function render(){const total=state.sales.reduce((a,s)=>a+s.total,0),profit=state.sales.reduce((a,s)=>a+s.profit,0);mSales.textContent=money(total);mProfit.textContent=money(profit);mProducts.textContent=state.products.length;mLow.textContent=state.products.filter(p=>p.stock<=5).length;const pbody=document.getElementById('productRows');pbody.innerHTML=state.products.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${money(p.price)}</td><td>${money(p.cost)}</td><td>${p.stock}</td><td><span class="tag ${p.stock<=5?'low':''}">${p.stock<=5?'Stock bajo':'Disponible'}</span></td><td><button class="btn danger" onclick="delProduct(${Number(p.id)})">Eliminar</button></td></tr>`).join('');noProducts.style.display=state.products.length?'none':'block';const rows=state.sales.map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.product)}</td><td>${s.qty}</td><td>${money(s.total)}</td><td>${money(s.profit)}</td></tr>`).join('');salesRows.innerHTML=rows;noSalesAll.style.display=state.sales.length?'none':'block';recentSales.innerHTML=state.sales.slice(0,5).map(s=>`<tr><td>${esc(s.product)} × ${s.qty}</td><td>${esc(s.date)}</td><td>${money(s.total)}</td><td>${money(s.profit)}</td></tr>`).join('');noSales.style.display=state.sales.length?'none':'block'}
+
+// Firebase Auth + Firestore. Cada cuenta usa exclusivamente users/{uid}/products y users/{uid}/sales.
+let authObserverStarted=false;
+try{
+  firebase.initializeApp(firebaseConfig);
+  db=firebase.firestore();
+  firebase.auth().onAuthStateChanged(async user=>{
+    authObserverStarted=true;
+    setSignedIn(user);
+    if(!user){
+      cloudReady=false;
+      state=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"sales":[]}');
+      render();
+      return;
+    }
+    cloudReady=false;
+    setAuthMessage('Sesión iniciada. Comprobando acceso a Firestore…');
+    try{
+      await withTimeout(loadCloudOrMigrate(),12000,'Firestore no respondió en 12 segundos. La sesión está iniciada, pero no se pudo comprobar la sincronización.');
+      cloudReady=true;
+      setAuthMessage('Cuenta conectada. Tus datos están sincronizados con la nube.');
+    }catch(err){
+      cloudReady=false;
+      setAuthMessage('Sesión iniciada, pero falló la carga de datos: '+friendlyError(err),true);
+    }
+  },err=>{
+    cloudReady=false;
+    setAuthMessage('Firebase Auth no pudo comprobar la sesión: '+friendlyError(err),true);
+  });
+}catch(err){setAuthMessage('No se pudo iniciar Firebase: '+friendlyError(err),true)}
+function withTimeout(promise,ms,message){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(message)),ms))])}
+function friendlyError(err){const code=err&&err.code||'';const msg=err&&err.message||'';if(code.includes('permission-denied'))return 'Permiso denegado por las reglas de Firestore. Verificaremos la ruta y los permisos.';if(code.includes('unavailable')||code.includes('network')||msg.toLowerCase().includes('network'))return 'Problema de conexión con Firebase. Comprueba internet e inténtalo de nuevo.';if(code.includes('email-already-in-use'))return 'Ese correo ya tiene una cuenta. Usa Iniciar sesión.';if(code.includes('weak-password'))return 'La contraseña debe tener al menos 6 caracteres.';if(code.includes('invalid-email'))return 'El correo no parece válido.';if(code.includes('invalid-credential')||code.includes('wrong-password')||code.includes('user-not-found'))return 'Correo o contraseña incorrectos.';if(code.includes('unauthorized-domain'))return 'Firebase no permite este dominio/origen. Debemos alojar la app en un hosting autorizado.';if(code.includes('operation-not-allowed'))return 'El acceso con correo y contraseña no está habilitado en Firebase Authentication.';return msg||'Error desconocido de Firebase. Inténtalo nuevamente.'}
+let authBusy=false;
+async function authAction(kind){
+  if(authBusy)return;
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value;
+  if(!email||!password){setAuthMessage('Escribe tu correo y contraseña.',true);return}
+  authBusy=true;
+  document.getElementById('loginBtn').disabled=true;
+  document.getElementById('registerBtn').disabled=true;
+  setAuthMessage(kind==='register'?'Creando tu cuenta…':'Iniciando sesión…');
+  try{
+    const action=kind==='register'?firebase.auth().createUserWithEmailAndPassword(email,password):firebase.auth().signInWithEmailAndPassword(email,password);
+    const result=await withTimeout(action,15000,'Firebase Authentication no respondió en 15 segundos. Comprueba la conexión.');
+    if(result&&result.user){
+      setSignedIn(result.user);
+      setAuthMessage('Acceso aceptado para '+(result.user.email||email)+'. Comprobando ahora los datos en la nube…');
+    }else{
+      setAuthMessage('Firebase no devolvió una sesión. Inténtalo de nuevo.',true);
+    }
+  }catch(err){setAuthMessage(friendlyError(err),true)}
+  finally{authBusy=false;document.getElementById('loginBtn').disabled=false;document.getElementById('registerBtn').disabled=false}
+}
+document.getElementById('loginBtn').onclick=()=>authAction('login');document.getElementById('registerBtn').onclick=()=>authAction('register');document.getElementById('logoutBtn').onclick=async()=>{await firebase.auth().signOut()};
+async function getCollection(name){const snap=await db.collection('users').doc(currentUser.uid).collection(name).get();return snap.docs.map(d=>d.data())}
+async function loadCloudOrMigrate(){const [products,sales]=await Promise.all([getCollection('products'),getCollection('sales')]);if(products.length===0&&sales.length===0){const local=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"sales":[]}');state=local;if(state.products.length||state.sales.length){await syncCloud();setAuthMessage('Cuenta creada. Importamos los datos que ya tenías en este teléfono.')}else{state={products:[],sales:[]};localStorage.setItem(KEY,JSON.stringify(state))}}else{state={products,sales};localStorage.setItem(KEY,JSON.stringify(state))}render()}
+async function syncCollection(name,items){const ref=db.collection('users').doc(currentUser.uid).collection(name);const snap=await ref.get();const wanted=new Set(items.map(x=>String(x.id)));let ops=[];snap.docs.forEach(d=>{if(!wanted.has(d.id))ops.push({type:'delete',ref:d.ref})});items.forEach(item=>ops.push({type:'set',ref:ref.doc(String(item.id)),data:item}));for(let i=0;i<ops.length;i+=400){const batch=db.batch();ops.slice(i,i+400).forEach(op=>op.type==='delete'?batch.delete(op.ref):batch.set(op.ref,op.data));await batch.commit()}}
+async function syncCloud(){if(syncBusy||!currentUser)return;syncBusy=true;try{await Promise.all([syncCollection('products',state.products),syncCollection('sales',state.sales)]);setAuthMessage('Sincronizado. Tus cambios están guardados en la nube.')}catch(err){setAuthMessage('Los datos siguen en este teléfono, pero no se pudieron sincronizar: '+friendlyError(err),true)}finally{syncBusy=false}}
+render();
+</script></body></html>
